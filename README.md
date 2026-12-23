@@ -24,6 +24,9 @@ This project investigates three questions:
 - **scikit-learn:** Predictive modeling and evaluation
 - **Visual Studio Code:** Development environment
 - **GitHub:** Version control and portfolio documentation
+- **SQLite and SQL:** CTEs, joins, window functions, and data validation
+- **Power BI:** Interactive dashboards and business intelligence reporting
+- **DAX:** KPI calculations and dynamic churn metrics
 
 ## Data Preparation
 
@@ -133,11 +136,99 @@ These figures are not verified revenue losses, projected savings, or estimates o
 4. Measure intervention costs, customer outcomes, and return on investment.
 5. Monitor false-positive rates, recall, and model performance over time.
 
+## SQL Analysis and Data Validation
+
+To extend the Python-based customer churn analysis, I developed a SQLite database containing 7,043 customer records and used SQL to investigate customer retention patterns, financial exposure, and data quality.
+
+### SQL Techniques Demonstrated
+
+- **Common Table Expressions (CTEs):** Organized complex queries to calculate churn rates across customer contract types.
+- **INNER JOINs:** Combined customer-level records with aggregated contract statistics to support customer segmentation.
+- **Window Functions:** Calculated each contract category's contribution to total customer churn and monthly charges associated with churn.
+- **Conditional Aggregation:** Used `CASE WHEN`, `SUM()`, and `COUNT()` to measure churn across customer groups.
+- **Data Validation:** Reconciled customer counts, unique identifiers, missing values, and financial totals.
+
+### SQL Validation Results
+
+| Validation Metric | Result |
+|---|---:|
+| Total customer records | 7,043 |
+| Unique customer IDs | 7,043 |
+| Customers who churned | 1,869 |
+| Missing TotalCharges after cleaning | 0 |
+| Monthly charges reconciliation difference | $0.00 |
+| Churn-related charges reconciliation difference | $0.00 |
+
+The SQL analysis confirmed the key customer churn findings produced in Python and established consistent metrics for business reporting.
+
+### SQL Project Files
+
+- `sql/create_database.py`: Creates the SQLite database from the original CSV.
+- `sql/churn_analysis.sql`: Contains eight analytical and validation queries.
+- `sql/run_queries.py`: Executes the SQL queries and displays their results.
+
+The SQLite database is generated locally and excluded from version control.
+
+## Power BI Dashboard and Business Intelligence
+
+I developed an interactive Power BI dashboard to translate customer churn analysis into actionable business insights for decision-makers.
+
+### Dashboard Features
+
+**Key Performance Indicators**
+- Total customers: 7,043
+- Churned customers: 1,869
+- Overall churn rate: 26.54%
+
+**Interactive Visualizations**
+- Customer churn rate by contract type
+- Customer churn rate by tenure group
+- Contract type slicer
+- Internet service slicer
+- Dynamic KPI updates based on selected customer segments
+
+### Business Insights
+
+The analysis identified several patterns:
+
+1. Month-to-month customers had the highest observed churn rate at 42.71%.
+2. One-year contract customers had an 11.27% churn rate.
+3. Two-year contract customers had a 2.83% churn rate.
+4. Customers who churned had shorter average tenure than retained customers.
+5. Interactive segmentation allows users to investigate differences in churn across contract types, internet services, and tenure groups.
+
+These findings describe historical associations and do not establish causation.
+
+### Power BI Project Files
+
+- `powerbi/export_powerbi.py`: Extracts and prepares customer data from SQLite.
+- `powerbi/customer_churn_powerbi.csv`: Contains the dashboard-ready dataset.
+- `powerbi/Customer_Churn_Dashboard.pbix`: Contains the interactive Power BI report.
+
+### Business Value
+
+By integrating SQL, Python, machine learning, and Power BI, this project demonstrates an end-to-end analytics workflow:
+
+**Data Preparation → SQL Validation → Predictive Modeling → Business Intelligence → Decision Support**
+
+The dashboard provides an accessible way to explore customer churn patterns and identify segments for further retention analysis.
+
+*The project uses fictional telecommunications data. Revenue-related calculations are historical monthly-charge proxies, not verified losses or projected savings.*
+
 ## Project Structure
 
 ```text
 customer-churn-prediction-analytics/
 ├── data/
+│   └── WA_FnUseC_TelcoCustomerChurn.csv
+├── sql/
+│   ├── create_database.py
+│   ├── churn_analysis.sql
+│   └── run_queries.py
+├── powerbi/
+│   ├── export_powerbi.py
+│   ├── customer_churn_powerbi.csv
+│   └── Customer_Churn_Dashboard.pbix
 ├── reports/
 │   └── executive_summary.md
 ├── results/
@@ -163,13 +254,25 @@ customer-churn-prediction-analytics/
 5. Run `python main.py`.
 6. Review the generated results and visualizations.
 
+### Reproduce the SQL Analysis
+
+1. Run `python sql/create_database.py` to generate the SQLite database.
+2. Run `python sql/run_queries.py` to execute the analytical queries.
+
+### Reproduce the Power BI Dashboard
+
+1. Run `python powerbi/export_powerbi.py` to generate the dashboard-ready CSV.
+2. Open `powerbi/Customer_Churn_Dashboard.pbix` in Power BI Desktop.
+3. If prompted, update the CSV data source path to the local project folder.
+4. Refresh the report.
+
 ## Data Source and Limitations
 
 ### Dataset Source
 
 IBM Telco Customer Churn Dataset
 
-[View the IBM dataset](https://github.com/IBM/watsonx-ai-samples/blob/master/cpd4.5/data/customer_churn/WA_FnUseC_TelcoCustomerChurn.csv)
+[View the IBM Telco Customer Churn dataset](https://github.com/IBM/watsonx-ai-samples/blob/master/cpd4.5/data/customer_churn/WA_FnUseC_TelcoCustomerChurn.csv)
 
 The dataset is a fictional telecommunications customer dataset
 used for educational analytics and predictive modeling.
