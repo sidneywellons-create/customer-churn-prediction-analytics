@@ -173,6 +173,7 @@ The SQLite database is generated locally and excluded from version control.
 
 I developed an interactive Power BI dashboard to translate customer churn analysis into actionable business insights for decision-makers.
 
+
 ### Dashboard Features
 
 **Key Performance Indicators**
@@ -214,6 +215,20 @@ By integrating SQL, Python, machine learning, and Power BI, this project demonst
 The dashboard provides an accessible way to explore customer churn patterns and identify segments for further retention analysis.
 
 *The project uses fictional telecommunications data. Revenue-related calculations are historical monthly-charge proxies, not verified losses or projected savings.*
+
+## Project Visualizations
+
+### Power BI Customer Churn Dashboard
+![Power BI Customer Churn Dashboard](visualizations/powerbi_dashboard.png)
+
+### Customer Churn by Contract Type
+![Customer Churn Rate By Contract Type](visualizations/contract_churn_comparison.png)
+
+### Customer Tenure Comparison
+![Customer Tenure Comparison](visualizations/customer_tenure_comparison.png)
+
+### Customer Tenure and Contract Heatmap
+![Customer Tenure and Contract Heatmap](visualizations/tenure_contract_heatmap.png)
 
 ## Project Structure
 
